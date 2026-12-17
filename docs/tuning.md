@@ -39,10 +39,15 @@ Run **Drivey McDriverson** and push the robot by hand while you watch telemetry:
 | Push | Push forward 12" | X goes up ~12" |
 | Strafe | Push left 12" | Y goes up ~12" |
 | Rotate | Turn 90° left by hand | Heading goes up ~90° |
-| Spin | Spin a few circles, put it back | Position comes back to where it started |
+| Spin | Rotate it in place 180° counterclockwise | Position stays where it started |
 
-Wrong direction? Flip `xPodDirection` / `yPodDirection` in `localizerConfig`, not the wiring. Drifts
-while spinning? The pod offsets are off, so rerun the Pinpoint Tuner.
+These are Pedro Pathing's own checks: its Localization Test (forward raises x, strafing left raises y,
+<https://pedropathing.com/docs/pathing/tuning/localization>) and the turn its Pinpoint tuner uses to
+find the offsets (Offsets Identification, 180° counterclockwise in place,
+<https://pedropathing.com/docs/pathing/tuning/localization/pinpoint>).
+
+Wrong direction? Flip `xPodDirection` / `yPodDirection` in `localizerConfig`, not the wiring. Position
+moves while it turns in place? The pod offsets are off, so rerun the Pinpoint Tuner.
 
 **Do not start step 3 until these pass.** Foresight tuned on bad localization is tuned against noise.
 
