@@ -24,9 +24,9 @@ in `TeamCode/build.gradle`:
 
 ```gradle
 implementation "org.solverslib:core:0.3.6"
-implementation 'com.pedropathing:revhub:3.0.1'
+implementation 'com.pedropathing:revhub:3.0.2'
 implementation 'com.pedropathing:tuning:1.0.0'
-implementation "com.bylazar:fullpanels:1.0.12"
+implementation "com.bylazar:fullpanels:1.0.20"
 ```
 
 Change the number, rebuild, done. No merge, no conflict, nothing to resolve. Latest versions:
@@ -46,7 +46,7 @@ it: our drive commands talk to Pedro themselves, so Pedro and SolversLib can mov
 **Panels: check the Field tab after every bump.** `fullpanels` 1.0.13 bundles `field` 1.0.7, which
 was published without its web files, and the robot overlay silently disappears. Build, deploy, open
 the dashboard; no Field tab means roll back. (Quick check without a robot: the `field` `.aar` should
-contain web assets; 1.0.6 has them, 1.0.7 has none.)
+contain web assets; 1.0.7 has none, 1.0.10, in `fullpanels` 1.0.20, has them.)
 
 Bump one at a time and build in between. When something breaks you want to know which one did it.
 
