@@ -6,6 +6,25 @@ Format: `## YYYY-MM-DD — title`, then what broke, why, and the fix.
 
 ---
 
+## 2026-12-17 — Auto could hand teleop (0, 0)
+
+**Auto parked fine, then teleop started at (0, 0).** Found in Iapetus; Artemis had the same line.
+Nothing in the cause depends on the route: it's down to the instant auto gets stopped.
+
+Stopping an OpMode interrupts its thread. If that lands before or during the loop's Pinpoint read,
+the SDK doesn't throw; it returns a buffer of zeros (`TimestampedI2cData.makeFakeData()`). On
+Pinpoint firmware 3 and up, the driver only rejects position jumps over 5 m, so zeros pass as a real
+pose. That was the last loop, so `AutoMcAutty.end()` saved (0, 0) with a fresh timestamp and teleop
+believed it.
+
+**Fix:** `PedroDrive.getLastRealPose()` skips failed reads, and `AutoMcAutty.end()` saves that.
+Found by reading the SDK 12.0 source, not yet reproduced on a robot.
+
+**How to tell:** teleop's init screen shows "Loaded", where auto says it left the robot. If auto ran
+and that says 0, 0, auto saved it wrong.
+
+**The habit:** in `end()`, don't trust a sensor reading from the last loop.
+
 ## 2026-11-23 — Face Target turned 90° the wrong way
 
 **`DriveFaceTarget` swung about 90° away from a tag straight in front of it.** Found in Iapetus (the

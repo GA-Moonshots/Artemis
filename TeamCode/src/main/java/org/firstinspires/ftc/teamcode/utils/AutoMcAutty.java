@@ -66,11 +66,12 @@ public class AutoMcAutty extends CommandOpMode {
      * Runs when autonomous stops, however it stops. Leaves a note for teleop
      * saying where we ended up and which alliance we're on — otherwise
      * field-centric drive starts from a guess. See PersistentPoseManager.
+     * Not getPose(): the stop itself can make that read (0, 0).
      */
     @Override
     public void end() {
         if (robot != null) {
-            PersistentPoseManager.save(robot.drive.getPose(), robot.isRed);
+            PersistentPoseManager.save(robot.drive.getLastRealPose(), robot.isRed);
         }
     }
 

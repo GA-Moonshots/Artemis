@@ -28,6 +28,9 @@ public class DriveyMcDriverson extends CommandOpMode {
         robot = new MyRobot(this);
         robot.initTeleOp();
 
+        // Where auto says it left us. 0, 0 here means no handoff, or a bad one.
+        telemetry.addData("Loaded", "x %.1f, y %.1f, heading %.0f°",
+                robot.startPose.x(), robot.startPose.y(), Math.toDegrees(robot.startPose.heading()));
         telemetry.addData("Status", "Ready. Try not to hit the wall.");
         telemetry.update();
     }
