@@ -4,6 +4,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.Robot;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
@@ -108,6 +109,10 @@ public class MyRobot extends Robot {
         // Built first, registered LAST. The scheduler runs periodic() in this
         // order, and Sensors' periodic() is the telemetry flush: a mechanism
         // registered after it prints a loop late, under the wrong heading.
+        // But every SubsystemBase registers itself when it's built, and
+        // registering again doesn't move it. Take them out, then put them
+        // back in the order they should run.
+        CommandScheduler.getInstance().unregisterSubsystem(drive, sensors);
         register(drive, sensors);   // this season's mechanisms go before sensors
     }
 

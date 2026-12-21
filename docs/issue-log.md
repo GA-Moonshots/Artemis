@@ -6,6 +6,20 @@ Format: `## YYYY-MM-DD — title`, then what broke, why, and the fix.
 
 ---
 
+## 2026-12-21 — Sensors wasn't flushing last
+
+**`register(drive, sensors)` didn't put Sensors last.** Every `SubsystemBase` registers itself in its
+constructor, and Sensors is built first, so the scheduler already held it first. Registering again
+leaves a subsystem where it was: the scheduler keeps them in a `LinkedHashMap`. So Sensors'
+`periodic()` flushed telemetry before the drive's `periodic()` added its lines, and those went out a
+loop late. Iapetus has the same line.
+
+**Fix:** `MyRobot` unregisters both, then registers them in the order they should run. Checked
+against SolversLib 0.3.6's own jar: built Sensors then drive, `register(drive, sensors)` runs Sensors
+first; unregistered first, it runs the drive first. Not yet watched on a robot.
+
+**The habit:** a comment that says what order things run in is a claim. Print the order once.
+
 ## 2026-12-17 — Auto could hand teleop (0, 0)
 
 **Auto parked fine, then teleop started at (0, 0).** Found in Iapetus; Artemis had the same line.
